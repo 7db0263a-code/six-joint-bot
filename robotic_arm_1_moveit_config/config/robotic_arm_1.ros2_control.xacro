@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="robotic_arm_1_ros2_control" params="name initial_positions_file">
+        <xacro:property name="initial_positions" value="${load_yaml(initial_positions_file)['initial_positions']}"/>
+
+        <ros2_control name="${name}" type="system">
+            <hardware>
+                <!-- By default, set up controllers for simulation. This won't work on real hardware -->
+                <!-- <plugin>mock_components/GenericSystem</plugin> -->
+                <plugin>arm_hardware/ArmHardwareInterface</plugin>
+                <!-- 添加这些参数，与on_init方法中读取的参数对应 -->
+                <param name="j1_motor_id">1</param>
+                <param name="j2_motor_id">2</param> 
+                <param name="j3_motor_id">3</param>
+                <param name="j4_motor_id">4</param> 
+                <param name="j5_motor_id">5</param>
+                <param name="j6_motor_id">6</param> 
+                <!-- <param name="j7_motor_id">7</param> -->
+                <param name="arm_driver_port">/dev/ttyUSB0</param>
+            </hardware>
+            <joint name="j1">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['j1']}</param>
+                </state_interface>
+                <limit 
+                    lower="-3.14159" 
+                    upper="3.14159" 
+                />
+            </joint>
+            <joint name="j2">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['j2']}</param>
+                </state_interface>
+                <limit 
+                    lower="-0.78540" 
+                    upper="0.78539" 
+                />
+            </joint>
+            <joint name="j3">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['j3']}</param>
+                </state_interface>
+                <limit 
+                    lower="-3.14159" 
+                    upper="3.14159" 
+                />
+            </joint>
+            <joint name="j4">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['j4']}</param>
+                </state_interface>
+                <limit 
+                    lower="-1.30900" 
+                    upper="2.70526" 
+                />
+            </joint>
+            <joint name="j5">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['j5']}</param>
+                </state_interface>
+                <limit 
+                    lower="-1.22173" 
+                    upper="3.31613" 
+                />
+            </joint>
+            <joint name="j6">
+                <command_interface name="position"/>
+                <state_interface name="position">
+                  <param name="initial_value">${initial_positions['j6']}</param>
+                </state_interface>
+                <limit 
+                    lower="-3.14159" 
+                    upper="3.14159" 
+                />
+            </joint>
+
+        </ros2_control>
+    </xacro:macro>
+</robot>
